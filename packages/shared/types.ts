@@ -1,0 +1,360 @@
+/**
+ * ProofPath Swarm OS — Shared Type Contracts
+ * =================================================================
+ * This file is the single source of truth for the data shapes that
+ * flow between the backend (apps/api) and the frontend (apps/web).
+ *
+ * RULE: Both apps import these types from `@proofpath/shared`. Never
+ * redeclare these shapes locally — extend or compose them instead so
+ * the two halves of the system can never drift apart.
+ */
+
+/* ------------------------------------------------------------------ *
+ * Primitive unions
+ * ------------------------------------------------------------------ */
+
+/** Risk classification used across runs, strategies and checkouts. */
+export type RiskLevel = 'low' | 'medium' | 'high';
+
+/** Lifecycle of a single agent run, from creation to published proof. */
+export type RunStatus =
+  | 'pending' //            created, swarm not started yet
+  | 'running' //            swarm is gathering evidence & simulating
+  | 'awaiting_approval' //  checkout created, waiting on human approve + pay
+  | 'approved' //           approved & paid, ready to execute
+  | 'executing' //          actions are being executed via tools
+  | 'completed' //          proof receipt published
+  | 'failed'; //            run errored or was rejected
+
+/**
+ * The ordered pipeline stage a run is currently in.
+ * Mirrors the product's Core Visual Flow:
+ * Signal → Context → Evidence → Strategy → Risk → Value →
+ * Payment → Approval → Execution → Proof
+ */
+export type RunStep =
+  | 'signal'
+  | 'context'
+  | 'evidence'
+  | 'strategy'
+  | 'risk'
+  | 'value'
+  | 'payment'
+  | 'approval'
+  | 'execution'
+  | 'proof';
+
+/** Live status of an individual agent in the swarm graph. */
+export type AgentStatus = 'idle' | 'working' | 'complete' | 'error' | 'blocked';
+
+/** Status of a single node on the execution timeline. */
+export type StepStatus = 'pending' | 'active' | 'complete' | 'error';
+
+/** Where a piece of evidence came from (drives the evidence graph icons). */
+export type EvidenceSourceType =
+  | 'web'
+  | 'crm'
+  | 'slack'
+  | 'analytics'
+  | 'market'
+  | 'internal';
+
+/** Agent-native payment rails. `mock` is the safe default for demos. */
+export type PaymentMethod = 'x402' | 'mpp' | 'mock';
+export type PaymentStatus = 'unpaid' | 'pending' | 'paid' | 'failed';
+export type ApprovalStatus = 'pending' | 'approved' | 'rejected';
+
+/** Kinds of real-world actions the Execution Agent performs through tools. */
+export type ExecutionActionType = 'jira' | 'slack' | 'email' | 'crm' | 'report';
+export type ExecutionStatus =
+  | 'pending'
+  | 'queued'
+  | 'running'
+  | 'success'
+  | 'failed'
+  | 'skipped';
+
+/* ------------------------------------------------------------------ *
+ * Core entities
+ * ------------------------------------------------------------------ */
+
+/** The top-level record for a mission / agent run. */
+export interface AgentRun {
+  id: string;
+  goal: string;
+  status: RunStatus;
+  currentStep: RunStep;
+  /** Aggregate confidence score, 0–100. */
+  confidence: number;
+  /** Estimated business value of the recommended action, in USD. */
+  estimatedValue: number;
+  /** Estimated cost to execute the plan, in USD. */
+  estimatedCost: number;
+  riskLevel: RiskLevel;
+  createdAt: string; // ISO-8601
+  updatedAt: string; // ISO-8601
+  /** Present only when status === 'failed'. */
+  error?: string;
+}
+
+/** A single worker in the live agent swarm. */
+export interface Agent {
+  id: string;
+  name: string;
+  role: string;
+  status: AgentStatus;
+  /** Health gauge, 0–100, used for the cockpit's vitals display. */
+  health: number;
+  /** Human-readable description of what the agent is doing right now. */
+  currentTask: string;
+  /** lucide-react icon name (e.g. "Brain", "Search", "ShieldAlert"). */
+  icon: string;
+  /** Accent color token / hex for the swarm graph node. */
+  color: string;
+}
+
+/** A directed connection between two agents in the swarm graph (React Flow). */
+export interface SwarmEdge {
+  source: string; // Agent.id
+  target: string; // Agent.id
+}
+
+/** One node on the mission execution timeline. */
+export interface TimelineStep {
+  id: string;
+  step: RunStep;
+  label: string;
+  status: StepStatus;
+  /** Set when the step starts/completes. */
+  timestamp?: string;
+  /** Optional one-line detail shown under the label. */
+  detail?: string;
+}
+
+/** A claim extracted from a source, with a citation and confidence score. */
+export interface EvidenceNode {
+  id: string;
+  runId: string;
+  /** Human-readable source name, e.g. "Salesforce", "Slack #support". */
+  source: string;
+  sourceType: EvidenceSourceType;
+  claim: string;
+  /** Confidence in the claim, 0–100. */
+  confidence: number;
+  /** Citation URI/reference backing the claim. */
+  citation: string;
+  timestamp: string;
+  /** Id of the agent that produced this node. */
+  agentId: string;
+}
+
+/** A candidate solution plan generated by the Strategy Agent. */
+export interface Strategy {
+  id: string;
+  runId: string;
+  title: string;
+  description: string;
+  estimatedValue: number;
+  riskLevel: RiskLevel;
+  confidence: number;
+  /** True for the plan the swarm recommends. */
+  recommended: boolean;
+  /** Ordered list of action descriptions this strategy entails. */
+  actions: string[];
+}
+
+/** A single billable line on the action checkout. */
+export interface CheckoutLineItem {
+  title: string;
+  cost: number;
+}
+
+/** The priced, approvable bundle of actions for a chosen strategy. */
+export interface ActionCheckout {
+  id: string;
+  runId: string;
+  strategyId: string;
+  /** Headline summary of what will be executed. */
+  recommendedAction: string;
+  estimatedValue: number;
+  executionCost: number;
+  paymentMethod: PaymentMethod;
+  paymentStatus: PaymentStatus;
+  approvalStatus: ApprovalStatus;
+  riskLevel: RiskLevel;
+  confidence: number;
+  /** Itemized cost breakdown for the checkout UI. */
+  lineItems: CheckoutLineItem[];
+}
+
+/** A concrete real-world action executed through a tool integration. */
+export interface ExecutionAction {
+  id: string;
+  runId: string;
+  type: ExecutionActionType;
+  /** The tool/integration used, e.g. "Composio · Jira". */
+  tool: string;
+  title: string;
+  description: string;
+  status: ExecutionStatus;
+  /** Result message or reference once executed; null until then. */
+  result: string | null;
+}
+
+/** The final cited proof receipt for a completed run. */
+export interface ProofReceipt {
+  id: string;
+  runId: string;
+  sourcesVerified: number;
+  evidenceNodes: number;
+  actionsExecuted: number;
+  amountPaid: number;
+  reportUrl: string;
+  auditId: string;
+  createdAt: string;
+  /** Full cited report rendered as markdown (the "cited.md" artifact). */
+  reportMarkdown: string;
+  /** Citations surfaced in the report. */
+  citations: string[];
+}
+
+/** Receipt for a simulated payment over an agent-native rail. */
+export interface PaymentReceipt {
+  id: string;
+  runId: string;
+  method: PaymentMethod;
+  /** Display name of the rail, e.g. "x402" or "MPP". */
+  rail: string;
+  amount: number;
+  currency: string;
+  status: PaymentStatus;
+  /** Mock transaction hash / settlement reference. */
+  txHash: string;
+  timestamp: string;
+}
+
+/* ------------------------------------------------------------------ *
+ * Aggregate / view models
+ * ------------------------------------------------------------------ */
+
+/** The five headline KPI cards in the mission bar. */
+export interface RunKpis {
+  estimatedValue: number;
+  confidence: number;
+  evidenceSources: number;
+  actionsExecuted: number;
+  estimatedCost: number;
+}
+
+/**
+ * Everything the frontend needs to render a run in one payload.
+ * Returned by POST /api/run and GET /api/run/:id.
+ */
+export interface RunSnapshot {
+  run: AgentRun;
+  agents: Agent[];
+  timeline: TimelineStep[];
+  evidence: EvidenceNode[];
+  strategies: Strategy[];
+  checkout: ActionCheckout | null;
+  actions: ExecutionAction[];
+  payment: PaymentReceipt | null;
+  proof: ProofReceipt | null;
+  kpis: RunKpis;
+}
+
+/** Describes a sponsor/tech-stack integration and its current mode. */
+export interface IntegrationStatus {
+  id: string;
+  name: string;
+  /** Category, e.g. "orchestration", "data", "payment". */
+  kind: string;
+  /** "mock" for the hackathon scaffold; "live" once wired to the real API. */
+  status: 'mock' | 'live' | 'down';
+  description: string;
+}
+
+/* ------------------------------------------------------------------ *
+ * API request / response contracts
+ * ------------------------------------------------------------------ */
+
+/** Standard error envelope returned by every endpoint on failure. */
+export interface ApiError {
+  error: string;
+  message: string;
+}
+
+/** GET /api/health */
+export interface HealthResponse {
+  status: 'ok';
+  service: string;
+  version: string;
+  uptimeSeconds: number;
+  timestamp: string;
+  integrations: IntegrationStatus[];
+}
+
+/** POST /api/run — body. Returns a RunSnapshot. */
+export interface CreateRunRequest {
+  goal: string;
+  /**
+   * Run the pre-approval pipeline synchronously and return a fully
+   * populated snapshot immediately (great for curl/tests). When false
+   * (default), the swarm advances on a timer so the UI can animate it.
+   */
+  instant?: boolean;
+  /** Override the per-step tick duration (ms) for the live animation. */
+  tickMs?: number;
+}
+
+/** GET /api/evidence/:runId */
+export interface EvidenceResponse {
+  runId: string;
+  nodes: EvidenceNode[];
+  /** Total distinct sources verified across the full scan. */
+  sourcesVerified: number;
+  /** Total evidence nodes in the underlying graph (nodes[] is a curated subset). */
+  totalNodes: number;
+}
+
+/** GET /api/strategies/:runId */
+export interface StrategiesResponse {
+  runId: string;
+  strategies: Strategy[];
+  recommendedId: string | null;
+}
+
+/** POST /api/checkout — body. Returns an ActionCheckout. */
+export interface CreateCheckoutRequest {
+  runId: string;
+  /** Strategy to build the checkout for. Defaults to the recommended one. */
+  strategyId?: string;
+}
+
+/** POST /api/approve — body. */
+export interface ApproveRequest {
+  runId: string;
+  /** Defaults to the run's active checkout. */
+  checkoutId?: string;
+  /** Set false to reject instead of approving. Defaults to true. */
+  approve?: boolean;
+}
+
+/** POST /api/approve — response. */
+export interface ApproveResponse {
+  run: AgentRun;
+  checkout: ActionCheckout;
+  payment: PaymentReceipt | null;
+}
+
+/** POST /api/execute — body. */
+export interface ExecuteRequest {
+  runId: string;
+}
+
+/** POST /api/execute — response. */
+export interface ExecuteResponse {
+  run: AgentRun;
+  actions: ExecutionAction[];
+  proof: ProofReceipt;
+}
