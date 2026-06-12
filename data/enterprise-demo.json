@@ -1,0 +1,453 @@
+{
+  "run": {
+    "id": "run_mqbcbw6s44grws",
+    "goal": "Why did our pipeline drop 18% this week, and what should we do about it?",
+    "status": "completed",
+    "currentStep": "proof",
+    "confidence": 92,
+    "estimatedValue": 42380,
+    "estimatedCost": 18.4,
+    "riskLevel": "medium",
+    "createdAt": "2026-06-12T19:49:49.108Z",
+    "updatedAt": "2026-06-12T19:49:49.143Z"
+  },
+  "agents": [
+    {
+      "id": "planner",
+      "name": "Planner Agent",
+      "role": "Breaks the business goal into an executable mission plan.",
+      "status": "complete",
+      "health": 100,
+      "currentTask": "Complete",
+      "icon": "Brain",
+      "color": "#22d3ee"
+    },
+    {
+      "id": "research",
+      "name": "Research Agent",
+      "role": "Searches open-web and market sources for supporting signals.",
+      "status": "complete",
+      "health": 100,
+      "currentTask": "Complete",
+      "icon": "Search",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "context",
+      "name": "Context Agent",
+      "role": "Pulls enterprise context (CRM, Slack, analytics) via Airbyte.",
+      "status": "complete",
+      "health": 100,
+      "currentTask": "Complete",
+      "icon": "Database",
+      "color": "#60a5fa"
+    },
+    {
+      "id": "evidence",
+      "name": "Evidence Agent",
+      "role": "Turns sources into claims, citations and confidence scores.",
+      "status": "complete",
+      "health": 100,
+      "currentTask": "Complete",
+      "icon": "FileSearch",
+      "color": "#34d399"
+    },
+    {
+      "id": "strategy",
+      "name": "Strategy Agent",
+      "role": "Generates and simulates multiple solution plans.",
+      "status": "complete",
+      "health": 100,
+      "currentTask": "Complete",
+      "icon": "GitBranch",
+      "color": "#c084fc"
+    },
+    {
+      "id": "risk",
+      "name": "Risk Agent",
+      "role": "Evaluates risk and recommends approval requirements.",
+      "status": "complete",
+      "health": 100,
+      "currentTask": "Complete",
+      "icon": "ShieldAlert",
+      "color": "#fbbf24"
+    },
+    {
+      "id": "finance",
+      "name": "Finance Agent",
+      "role": "Estimates value, ROI and execution cost.",
+      "status": "complete",
+      "health": 100,
+      "currentTask": "Complete",
+      "icon": "DollarSign",
+      "color": "#4ade80"
+    },
+    {
+      "id": "compliance",
+      "name": "Compliance Agent",
+      "role": "Runs policy & guardrail checks via TrueFoundry.",
+      "status": "complete",
+      "health": 100,
+      "currentTask": "Complete",
+      "icon": "ScrollText",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "execution",
+      "name": "Execution Agent",
+      "role": "Executes approved actions through Composio tools.",
+      "status": "complete",
+      "health": 100,
+      "currentTask": "Complete",
+      "icon": "Zap",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "proof",
+      "name": "Proof Agent",
+      "role": "Generates the final cited proof receipt and report.",
+      "status": "complete",
+      "health": 100,
+      "currentTask": "Complete",
+      "icon": "BadgeCheck",
+      "color": "#10b981"
+    }
+  ],
+  "timeline": [
+    {
+      "id": "tl_mqbcbw6sxtubiw",
+      "step": "signal",
+      "label": "Signal Detected",
+      "status": "complete",
+      "detail": "Pipeline down 18% week-over-week",
+      "timestamp": "2026-06-12T19:49:49.109Z"
+    },
+    {
+      "id": "tl_mqbcbw6smre2zi",
+      "step": "context",
+      "label": "Sources Found",
+      "status": "complete",
+      "detail": "Enterprise context synced",
+      "timestamp": "2026-06-12T19:49:49.109Z"
+    },
+    {
+      "id": "tl_mqbcbw6s1pd9dk",
+      "step": "evidence",
+      "label": "Evidence Extracted",
+      "status": "complete",
+      "detail": "Claims cited & scored",
+      "timestamp": "2026-06-12T19:49:49.109Z"
+    },
+    {
+      "id": "tl_mqbcbw6swdkbsq",
+      "step": "strategy",
+      "label": "Strategies Simulated",
+      "status": "complete",
+      "detail": "3 plans modeled",
+      "timestamp": "2026-06-12T19:49:49.109Z"
+    },
+    {
+      "id": "tl_mqbcbw6sxdgasx",
+      "step": "risk",
+      "label": "Risk & Compliance Assessed",
+      "status": "complete",
+      "detail": "Guardrails evaluated",
+      "timestamp": "2026-06-12T19:49:49.109Z"
+    },
+    {
+      "id": "tl_mqbcbw6so6k0n3",
+      "step": "value",
+      "label": "Value Estimated",
+      "status": "complete",
+      "detail": "ROI & cost computed",
+      "timestamp": "2026-06-12T19:49:49.109Z"
+    },
+    {
+      "id": "tl_mqbcbw6s1ujpxm",
+      "step": "payment",
+      "label": "Awaiting Approval",
+      "status": "complete",
+      "detail": "Action checkout created",
+      "timestamp": "2026-06-12T19:49:49.109Z"
+    },
+    {
+      "id": "tl_mqbcbw6sxscimy",
+      "step": "approval",
+      "label": "Approved & Paid",
+      "status": "complete",
+      "detail": "Human approval + payment",
+      "timestamp": "2026-06-12T19:49:49.109Z"
+    },
+    {
+      "id": "tl_mqbcbw6s9o5215",
+      "step": "execution",
+      "label": "Actions Executed",
+      "status": "complete",
+      "detail": "Tools invoked via Composio",
+      "timestamp": "2026-06-12T19:49:49.109Z"
+    },
+    {
+      "id": "tl_mqbcbw6ss8e4l4",
+      "step": "proof",
+      "label": "Proof Published",
+      "status": "complete",
+      "detail": "Cited report + audit stored",
+      "timestamp": "2026-06-12T19:49:49.143Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_mqbcbw6to7p47i",
+      "runId": "run_mqbcbw6s44grws",
+      "source": "Google Analytics",
+      "sourceType": "analytics",
+      "claim": "Average lead response time increased from 4h to 19h week-over-week.",
+      "confidence": 94,
+      "citation": "ga://reports/lead-response/2026-W23",
+      "timestamp": "2026-06-12T19:49:49.109Z",
+      "agentId": "research"
+    },
+    {
+      "id": "ev_mqbcbw6ta7rpwi",
+      "runId": "run_mqbcbw6s44grws",
+      "source": "Campaign Manager",
+      "sourceType": "analytics",
+      "claim": "Campaign B conversion rate dropped 37% after the creative refresh.",
+      "confidence": 91,
+      "citation": "ads://campaigns/B/performance?week=2026-W23",
+      "timestamp": "2026-06-12T19:49:49.109Z",
+      "agentId": "research"
+    },
+    {
+      "id": "ev_mqbcbw6tt80f6t",
+      "runId": "run_mqbcbw6s44grws",
+      "source": "Slack · #customer-support",
+      "sourceType": "slack",
+      "claim": "Spike in customer complaints about slow response times (42 mentions).",
+      "confidence": 87,
+      "citation": "slack://C0123ABCD/p1718900000",
+      "timestamp": "2026-06-12T19:49:49.109Z",
+      "agentId": "context"
+    },
+    {
+      "id": "ev_mqbcbw6t927psi",
+      "runId": "run_mqbcbw6s44grws",
+      "source": "Market Intel",
+      "sourceType": "market",
+      "claim": "A direct competitor launched aggressive discount pricing this week.",
+      "confidence": 78,
+      "citation": "web://techcrunch.com/competitor-pricing-launch",
+      "timestamp": "2026-06-12T19:49:49.109Z",
+      "agentId": "research"
+    },
+    {
+      "id": "ev_mqbcbw6t4u7crw",
+      "runId": "run_mqbcbw6s44grws",
+      "source": "Salesforce",
+      "sourceType": "crm",
+      "claim": "37 high-value accounts have stalled in the Negotiation stage for >14 days.",
+      "confidence": 90,
+      "citation": "sfdc://opportunities?stage=negotiation&age_gt=14",
+      "timestamp": "2026-06-12T19:49:49.109Z",
+      "agentId": "context"
+    },
+    {
+      "id": "ev_mqbcbw6t0xe9al",
+      "runId": "run_mqbcbw6s44grws",
+      "source": "HubSpot",
+      "sourceType": "crm",
+      "claim": "232 marketing-qualified leads went cold with no follow-up touch.",
+      "confidence": 88,
+      "citation": "hubspot://contacts/lists/cold-mql",
+      "timestamp": "2026-06-12T19:49:49.109Z",
+      "agentId": "context"
+    },
+    {
+      "id": "ev_mqbcbw6tsc4jqe",
+      "runId": "run_mqbcbw6s44grws",
+      "source": "Web Research",
+      "sourceType": "web",
+      "claim": "B2B industry benchmark for first lead response is under 1 hour.",
+      "confidence": 82,
+      "citation": "web://hbr.org/2011/03/the-short-life-of-online-sales-leads",
+      "timestamp": "2026-06-12T19:49:49.109Z",
+      "agentId": "research"
+    }
+  ],
+  "strategies": [
+    {
+      "id": "strat_mqbcbw6txw0r6t",
+      "runId": "run_mqbcbw6s44grws",
+      "title": "Strategy A — Low-Risk Lead Response Fix",
+      "description": "Re-route inbound leads into an SLA-backed fast-response queue and auto-assign idle leads to available reps.",
+      "estimatedValue": 8300,
+      "riskLevel": "low",
+      "confidence": 88,
+      "recommended": false,
+      "actions": [
+        "Enable lead-response SLA workflow",
+        "Auto-assign idle leads to available reps",
+        "Notify Sales Ops of SLA breaches"
+      ]
+    },
+    {
+      "id": "strat_mqbcbw6tcx3epw",
+      "runId": "run_mqbcbw6s44grws",
+      "title": "Strategy B — Balanced Recovery",
+      "description": "Pause underperforming Campaign B and launch a reactivation play for stalled high-value accounts.",
+      "estimatedValue": 42000,
+      "riskLevel": "medium",
+      "confidence": 92,
+      "recommended": true,
+      "actions": [
+        "Create Jira task for Sales Ops team",
+        "Send Slack alert to Growth team",
+        "Draft reactivation email for 232 stalled leads",
+        "Update CRM tags for high-risk accounts",
+        "Generate cited report"
+      ]
+    },
+    {
+      "id": "strat_mqbcbw6tueykmh",
+      "runId": "run_mqbcbw6s44grws",
+      "title": "Strategy C — Aggressive Growth",
+      "description": "Full-funnel optimization plus a direct competitive pricing response across paid and lifecycle channels.",
+      "estimatedValue": 67000,
+      "riskLevel": "high",
+      "confidence": 74,
+      "recommended": false,
+      "actions": [
+        "Launch competitive discount counter-offer",
+        "Re-architect the full marketing funnel",
+        "Reallocate budget from Campaign B to retargeting",
+        "Spin up a revenue war-room dashboard"
+      ]
+    }
+  ],
+  "checkout": {
+    "id": "chk_mqbcbw6t8711ea",
+    "runId": "run_mqbcbw6s44grws",
+    "strategyId": "strat_mqbcbw6tcx3epw",
+    "recommendedAction": "Pause underperforming Campaign B and launch a reactivation play for stalled high-value accounts.",
+    "estimatedValue": 42380,
+    "executionCost": 18.4,
+    "paymentMethod": "x402",
+    "paymentStatus": "paid",
+    "approvalStatus": "approved",
+    "riskLevel": "medium",
+    "confidence": 92,
+    "lineItems": [
+      {
+        "title": "Create Jira task for Sales Ops",
+        "cost": 2.4
+      },
+      {
+        "title": "Alert the Growth team in Slack",
+        "cost": 1.2
+      },
+      {
+        "title": "Draft reactivation email (232 leads)",
+        "cost": 6.8
+      },
+      {
+        "title": "Update CRM tags for high-risk accounts",
+        "cost": 4.6
+      },
+      {
+        "title": "Generate cited proof report",
+        "cost": 3.4
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "act_mqbcbw6tx8g681",
+      "runId": "run_mqbcbw6s44grws",
+      "type": "jira",
+      "tool": "Composio · Jira",
+      "title": "Create Jira task for Sales Ops",
+      "description": "Open a prioritized ticket to staff the fast-response queue.",
+      "status": "success",
+      "result": "Created PROOF-142 in Sales Ops board"
+    },
+    {
+      "id": "act_mqbcbw6t6ea99j",
+      "runId": "run_mqbcbw6s44grws",
+      "type": "slack",
+      "tool": "Composio · Slack",
+      "title": "Alert the Growth team in Slack",
+      "description": "Post a summary and recommended actions to #growth.",
+      "status": "success",
+      "result": "Posted to #growth (ts 1718900123.0042)"
+    },
+    {
+      "id": "act_mqbcbw6tr9zk54",
+      "runId": "run_mqbcbw6s44grws",
+      "type": "email",
+      "tool": "Composio · Gmail",
+      "title": "Draft reactivation email (232 leads)",
+      "description": "Generate a personalized reactivation sequence for stalled leads.",
+      "status": "success",
+      "result": "Drafted reactivation sequence for 232 leads"
+    },
+    {
+      "id": "act_mqbcbw6tra25b6",
+      "runId": "run_mqbcbw6s44grws",
+      "type": "crm",
+      "tool": "Composio · Salesforce",
+      "title": "Update CRM tags for high-risk accounts",
+      "description": "Tag 37 stalled high-value accounts as at-risk and notify owners.",
+      "status": "success",
+      "result": "Tagged 37 accounts as at-risk; owners notified"
+    },
+    {
+      "id": "act_mqbcbw6tulwa4t",
+      "runId": "run_mqbcbw6s44grws",
+      "type": "report",
+      "tool": "ProofPath · Proof Engine",
+      "title": "Generate cited proof report",
+      "description": "Compile evidence and actions into a cited.md audit report.",
+      "status": "success",
+      "result": "Generated cited.md and stored audit in ClickHouse"
+    }
+  ],
+  "payment": {
+    "id": "pay_mqbcbw6td5ibvf",
+    "runId": "run_mqbcbw6s44grws",
+    "method": "x402",
+    "rail": "x402",
+    "amount": 18.4,
+    "currency": "USD",
+    "status": "paid",
+    "txHash": "0x49c10a9a2422b30bffe36bc70c103a70e988611e",
+    "timestamp": "2026-06-12T19:49:49.109Z"
+  },
+  "proof": {
+    "id": "proof_mqbcbw7rksqh9f",
+    "runId": "run_mqbcbw6s44grws",
+    "sourcesVerified": 26,
+    "evidenceNodes": 236,
+    "actionsExecuted": 5,
+    "amountPaid": 18.4,
+    "reportUrl": "http://localhost:4000/reports/run_mqbcbw6s44grws.md",
+    "auditId": "audit_mqbcbw7rcve1io",
+    "createdAt": "2026-06-12T19:49:49.143Z",
+    "reportMarkdown": "# ProofPath Proof Report\n\n- **Run:** `run_mqbcbw6s44grws`\n- **Goal:** Why did our pipeline drop 18% this week, and what should we do about it?\n- **Generated:** 2026-06-12T19:49:49.110Z\n- **Status:** completed\n\n## Executive Summary\nThe swarm recommends **Strategy B — Balanced Recovery**. Pause underperforming Campaign B and launch a reactivation play for stalled high-value accounts.\n\nEstimated value **$42,380** at an execution cost of **$18.40** — confidence **92%**, risk **medium**.\n\n## Evidence\n7 cited claims shown · 26 sources verified · 236 nodes in the evidence graph.\n\n1. _(conf 94%)_ Average lead response time increased from 4h to 19h week-over-week. — **Google Analytics** `ga://reports/lead-response/2026-W23`\n2. _(conf 91%)_ Campaign B conversion rate dropped 37% after the creative refresh. — **Campaign Manager** `ads://campaigns/B/performance?week=2026-W23`\n3. _(conf 87%)_ Spike in customer complaints about slow response times (42 mentions). — **Slack · #customer-support** `slack://C0123ABCD/p1718900000`\n4. _(conf 78%)_ A direct competitor launched aggressive discount pricing this week. — **Market Intel** `web://techcrunch.com/competitor-pricing-launch`\n5. _(conf 90%)_ 37 high-value accounts have stalled in the Negotiation stage for >14 days. — **Salesforce** `sfdc://opportunities?stage=negotiation&age_gt=14`\n6. _(conf 88%)_ 232 marketing-qualified leads went cold with no follow-up touch. — **HubSpot** `hubspot://contacts/lists/cold-mql`\n7. _(conf 82%)_ B2B industry benchmark for first lead response is under 1 hour. — **Web Research** `web://hbr.org/2011/03/the-short-life-of-online-sales-leads`\n\n## Selected Strategy\n**Strategy B — Balanced Recovery** — est. $42,000 · risk medium · confidence 92%\n\n- Create Jira task for Sales Ops team\n- Send Slack alert to Growth team\n- Draft reactivation email for 232 stalled leads\n- Update CRM tags for high-risk accounts\n- Generate cited report\n\n## Actions Executed\n- ✅ Create Jira task for Sales Ops — `Created PROOF-142 in Sales Ops board` _(Composio · Jira)_\n- ✅ Alert the Growth team in Slack — `Posted to #growth (ts 1718900123.0042)` _(Composio · Slack)_\n- ✅ Draft reactivation email (232 leads) — `Drafted reactivation sequence for 232 leads` _(Composio · Gmail)_\n- ✅ Update CRM tags for high-risk accounts — `Tagged 37 accounts as at-risk; owners notified` _(Composio · Salesforce)_\n- ✅ Generate cited proof report — `Generated cited.md and stored audit in ClickHouse` _(ProofPath · Proof Engine)_\n\n## Payment\nPaid **$18.40 USD** over **x402** — tx `0x49c10a9a2422b30bffe36bc70c103a70e988611e`.\n\n---\n_Generated by ProofPath Swarm OS · evidence-backed, paid, approved execution._",
+    "citations": [
+      "ga://reports/lead-response/2026-W23",
+      "ads://campaigns/B/performance?week=2026-W23",
+      "slack://C0123ABCD/p1718900000",
+      "web://techcrunch.com/competitor-pricing-launch",
+      "sfdc://opportunities?stage=negotiation&age_gt=14",
+      "hubspot://contacts/lists/cold-mql",
+      "web://hbr.org/2011/03/the-short-life-of-online-sales-leads"
+    ]
+  },
+  "kpis": {
+    "estimatedValue": 42380,
+    "confidence": 92,
+    "evidenceSources": 26,
+    "actionsExecuted": 5,
+    "estimatedCost": 18.4
+  }
+}
